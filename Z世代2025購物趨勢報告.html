@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>歐萊德 O'right「純淨裸填所」｜尋找你的命定髮香</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae5e5;
+
+      /* Semantic */
+      --positive: #2d6a45;
+      --warning: #9d6319;
+      --focus: #366948;
+
+      /* Data series & botanical accents */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+      --bottle-wood: #6e4f34;
+      --bottle-tea: #4d7857;
+      --bottle-rose: #9b5b63;
+      --bottle-bamboo: #547a6c;
+      --cap-bamboo: #c9a775;
+
+      /* Fonts */
+      --font-headline: 'Literata', 'Noto Serif TC', serif;
+      --font-body: 'Nunito Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool + bilingual legibility) */
+      --display-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.85vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-active: 2px solid var(--primary);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-latin {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .lead-copy {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .tabular-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Cards & earth strata */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card-interactive {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .tabular-figure,
+    .card.is-leaf-highlight .subhead,
+    .card.is-leaf-highlight .section-title {
+      color: var(--on-primary-container);
+    }
+
+    /* Top Nav Strip */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Hero asymmetric layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .metric-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.85rem);
+      line-height: 1.2;
+    }
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .hero-aside-panel {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-chip.is-green {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Almanac Cycle / Step Strip (Signature Canopy Element) */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      border-radius: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Quiz Section */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-card {
+      text-align: left;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+      cursor: pointer;
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-card:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover), inset 0 0 0 1px var(--outline);
+    }
+    .option-card.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .option-card.is-selected .option-letter {
+      color: var(--on-primary-container);
+    }
+    .option-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .option-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .option-card.is-selected .option-desc {
+      color: var(--on-primary-container);
+    }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    /* Result Reveal */
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .archetype-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .notes-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .notes-item {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--border-soft);
+      align-items: baseline;
+    }
+    .notes-item:last-child { border-bottom: 0; }
+    .notes-key {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--tertiary);
+    }
+    .product-rec-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .radar-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .radar-svg-wrap {
+      width: 100%;
+      max-width: 340px;
+      min-height: 270px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .archetype-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .arch-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .arch-tab:hover { background-color: var(--surface-container-high); }
+    .arch-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+    .inline-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Configurator & Pricing Matrix */
+    .pricing-tiers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tier-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tier-card.is-giftbox {
+      background-color: var(--surface-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .configurator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .control-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .segmented-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .segmented-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--background);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover { background-color: var(--surface-container); }
+    .choice-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .choice-btn.is-active .choice-sub { color: var(--primary-container); }
+    .choice-sub {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input { padding-right: var(--space-xl); }
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+      cursor: pointer;
+    }
+    .toggle-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mini-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-chip:hover { background-color: var(--surface-container-high); }
+
+    /* Bottle Preview Card */
+    .preview-panel {
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+    }
+    .bottle-stage {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 320px;
+    }
+    .price-breakdown {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .price-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .price-total-num {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    /* Pop-up & Booking Section */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workflow-list {
+      display: grid;
+      gap: var(--space-md);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .workflow-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .workflow-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .step-badge {
+      width: 44px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .pass-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: inset 0 0 0 2px var(--primary);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-sm);
+    }
+    .pass-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    /* Container queries for adaptive inner layout */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .quiz-options-grid,
+      .segmented-grid,
+      .segmented-3,
+      .form-row-2,
+      .pass-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .result-grid,
+      .configurator-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-tiers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .metrics-strip,
+      .pricing-tiers,
+      .quiz-options-grid,
+      .segmented-grid,
+      .segmented-3,
+      .form-row-2,
+      .pass-details {
+        grid-template-columns: 1fr;
+      }
+      .quiz-shell { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar -->
+    <nav class="top-bar" aria-label="頁面導覽">
+      <div class="brand-mark">
+        <i data-lucide="sprout" aria-hidden="true"></i>
+        <span>O'right 純淨裸填所</span>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="nav-pill" onclick="scrollToSection('quiz-section')">命定髮香測驗</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('configurator-section')">容量計價與刻字</button>
+        <button type="button" class="nav-pill" onclick="scrollToSection('booking-section')">台北東區預約</button>
+      </div>
+    </nav>
+
+    <!-- Masthead & Hero -->
+    <header class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">
+            <span class="kicker-latin">O'RIGHT PURE REFILL LAB · 21 DAYS POP-UP</span>
+            <span>台北東區期間限定</span>
+          </p>
+          <h1 class="display-title">純淨裸填所｜尋找你的命定髮香</h1>
+          <p class="lead-copy">
+            這是一場從氣味認識自己的綠色儀式。透過 5 道貼近日常節奏與感官偏好的心理測驗，發掘與你價值觀共振的植萃髮膚香氣——並在台北東區 21 天快閃概念店親手挑選專屬容量、客製外瓶雷射刻字，展開零廢棄的純淨循環生活。
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="scrollToSection('quiz-section')">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>立即開始 5 題心理測驗</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="scrollToSection('configurator-section')">
+              <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+              <span>試算方案與外瓶刻字</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-aside-panel" aria-label="快閃店亮點摘要">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="mono-label">EAST TAIPEI POP-UP HIGHLIGHTS</span>
+            <span class="tag-chip is-green">GMP 安心把關</span>
+          </div>
+          <h2 class="subhead" style="margin:0;">把理念裝進瓶子裡，帶走有溫度的減碳日常</h2>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            全系列洗沐配方皆由歐萊德綠建築 GMP 工廠預先完成調配、產品登錄與安全簽署，現場提供一對一試香確認、外瓶雷射刻字與循環裸填折抵，兼顧永續行動與最高衛生安全標準。
+          </p>
+          <div class="chip-row">
+            <span class="tag-chip">自帶專屬容器折 NT$20</span>
+            <span class="tag-chip">LINE 掃碼累績減碳克數</span>
+            <span class="tag-chip">專屬瓶身雷射刻字</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <span class="mono-label">FAST POP-UP PERIOD</span>
+          <span class="tabular-figure metric-value">21 天期間限定</span>
+          <span class="metric-caption">台北東區概念店 · 每日 12:00–21:00</span>
+        </div>
+        <div class="metric-card">
+          <span class="mono-label">TRANSPARENT REFILL RATE</span>
+          <span class="tabular-figure metric-value">NT$250 / 100ml</span>
+          <span class="metric-caption">50ml $125 · 100ml $250 · 250ml $625</span>
+        </div>
+        <div class="metric-card">
+          <span class="mono-label">STARTER GIFT SET · 66折</span>
+          <span class="tabular-figure metric-value">NT$1,000 / 600ml</span>
+          <span class="metric-caption">純淨首購禮盒（原價 NT$1,500 現省 $500）</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 2: Interactive Psychological Scent Quiz -->
+    <section id="quiz-section" class="section-block" aria-labelledby="quiz-heading">
+      <div>
+        <p class="kicker"><span class="kicker-latin">STEP 01 · SCENT PSYCHOLOGY</span> <span>五感儀式心理測驗</span></p>
+        <h2 id="quiz-heading" class="section-title">五個日常提問，解鎖你的命定植萃髮香</h2>
+        <p class="lead-copy" style="margin-bottom:0;">
+          依循你真實的清晨步調、沐浴療癒偏好與永續生活價值觀作答，系統將即時演算最契合的歐萊德經典香調與洗沐組合。
+        </p>
+      </div>
+
+      <!-- Almanac Step Progress Strip -->
+      <div class="season-strip" role="region" aria-label="測驗進度列">
+        <span class="mono-label" id="quiz-progress-label">QUIZ PROGRESS · QUESTION 01 / 05</span>
+        <div class="season-cells" id="quiz-step-cells">
+          <button type="button" class="season-cell is-peak" onclick="jumpToQuestion(0)">01</button>
+          <button type="button" class="season-cell" onclick="jumpToQuestion(1)">02</button>
+          <button type="button" class="season-cell" onclick="jumpToQuestion(2)">03</button>
+          <button type="button" class="season-cell" onclick="jumpToQuestion(3)">04</button>
+          <button type="button" class="season-cell" onclick="jumpToQuestion(4)">05</button>
+        </div>
+      </div>
+
+      <!-- Quiz Question Shell -->
+      <div id="quiz-card" class="quiz-shell card-wrapper">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span id="q-dimension" class="tag-chip">生活型態 · Q1</span>
+          <span id="q-answered-status" class="mono-label">請選擇最貼近你直覺的選項</span>
+        </div>
+        <h3 id="q-title" class="section-title" style="margin:0;">載入題目中…</h3>
+        <div id="q-options" class="quiz-options-grid" role="group" aria-label="心理測驗選項"></div>
+        <div class="quiz-footer">
+          <div class="btn-row">
+            <button type="button" id="btn-prev-q" class="btn btn-secondary" onclick="prevQuestion()">上一題</button>
+            <button type="button" id="btn-next-q" class="btn btn-primary" onclick="nextQuestion()">下一題</button>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="revealAllOptionsPreview()">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            <span>直接瀏覽 4 款限定香調解析</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Reveal -->
+      <div id="result-section" class="section-block is-hidden" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <span class="mono-label" id="result-mode-badge">YOUR SCENT DNA PROFILE</span>
+            <h3 class="section-title" style="margin:var(--space-xs) 0 0;">專屬命定香氣解析</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="retakeQuiz()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>重新進行測驗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Switcher among 4 archetypes -->
+        <div class="archetype-switcher" id="archetype-switcher" role="tablist" aria-label="切換瀏覽四款香調解析"></div>
+
+        <div class="result-grid">
+          <!-- The ONE Pale-Leaf Highlight Card on the page -->
+          <article class="card is-leaf-highlight">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-md);">
+              <div>
+                <span class="mono-label" id="res-code" style="color:var(--on-primary-container);">SCENT ARCHETYPE</span>
+                <h4 id="res-title" class="section-title" style="margin:var(--space-xs) 0 0;">—</h4>
+              </div>
+              <span id="res-match-pill" class="tag-chip" style="background-color:var(--primary); color:var(--on-primary);">你的測驗命定</span>
+            </div>
+
+            <div id="res-tags" class="archetype-tags"></div>
+            <p id="res-manifesto" style="margin:0; font-weight:600;"></p>
+
+            <ul class="notes-list">
+              <li class="notes-item">
+                <span class="notes-key" style="color:var(--on-primary-container);">香調層次</span>
+                <span id="res-notes">—</span>
+              </li>
+              <li class="notes-item">
+                <span class="notes-key" style="color:var(--on-primary-container);">植萃成分</span>
+                <span id="res-ingredients">—</span>
+              </li>
+              <li class="notes-item">
+                <span class="notes-key" style="color:var(--on-primary-container);">永續印記</span>
+                <span id="res-eco">—</span>
+              </li>
+            </ul>
+
+            <div class="product-rec-box">
+              <span class="mono-label">RECOMMENDED O'RIGHT RITUAL</span>
+              <strong id="res-products" style="color:var(--on-surface);">—</strong>
+              <span id="res-product-desc" style="font-size:0.875rem; color:var(--on-surface-variant);">—</span>
+            </div>
+
+            <div class="btn-row" style="margin-top:var(--space-lg);">
+              <button type="button" class="btn btn-primary" onclick="applyResultToConfigurator()">
+                <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+                <span>以此命定香調客製容量與刻字</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyResultSummary()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>複製測驗解析</span>
+              </button>
+            </div>
+            <p id="copy-feedback" class="inline-feedback" style="margin:var(--space-sm) 0 0; color:var(--on-primary-container);"></p>
+          </article>
+
+          <!-- Scent Radar Balance Card -->
+          <div class="card radar-panel">
+            <div>
+              <span class="mono-label">BOTANICAL SCENT BALANCE</span>
+              <h4 class="subhead" style="margin-top:var(--space-xs);">五維嗅覺與儀式氣場圖譜</h4>
+              <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+                依據你選擇的日常偏好，描繪該款植萃香調在木質沉穩、茶韻清新、純淨花香、水潤自然與持香續航上的表現分佈。
+              </p>
+            </div>
+            <div id="radar-container" class="radar-svg-wrap" aria-label="香氣五維雷達圖"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:var(--border-soft); padding-top:var(--space-sm);">
+              <span class="mono-label">FAST POP-UP EXCLUSIVE</span>
+              <span style="font-size:0.875rem; font-weight:700; color:var(--primary);">快閃現場提供專屬試香瓶體驗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pricing Tiers, Configurator & Laser Engraving -->
+    <section id="configurator-section" class="section-block" aria-labelledby="config-heading">
+      <div>
+        <p class="kicker"><span class="kicker-latin">STEP 02 · PRICING &amp; CUSTOMIZATION</span> <span>容量定價與專屬刻字</span></p>
+        <h2 id="config-heading" class="section-title">自助調香透明計價與純淨首購禮盒</h2>
+        <p class="lead-copy" style="margin-bottom:0;">
+          全品項洗髮精、沐浴乳與護髮精華採統一透明計價（每 100ml NT$250），提供三種彈性能量容量；初次入門強烈推薦一次入手 600ml「純淨首購禮盒」，作為循環裸填的起點。
+        </p>
+      </div>
+
+      <!-- 4 Pricing Overview Cards -->
+      <div class="pricing-tiers">
+        <div class="tier-card">
+          <div>
+            <span class="mono-label">TRAVEL SIZE · 50ML</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">隨行體驗瓶</h3>
+          </div>
+          <div class="tabular-figure" style="font-size:1.75rem;">NT$125</div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">單瓶輕鬆入門試香、健身房與短期旅行便攜首選。</p>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <span class="mono-label">STANDARD · 100ML</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">日常標準瓶</h3>
+          </div>
+          <div class="tabular-figure" style="font-size:1.75rem;">NT$250</div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">最受 Z 世代歡迎的黃金容量，剛剛好體驗完整一個月洗沐儀式。</p>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <span class="mono-label">SUSTAINABLE · 250ML</span>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">居家永續瓶</h3>
+          </div>
+          <div class="tabular-figure" style="font-size:1.75rem;">NT$625</div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">高頻日常使用規格，搭配自帶專屬容器回填可現折 NT$20。</p>
+        </div>
+
+        <div class="tier-card is-giftbox">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+              <span class="mono-label" style="color:var(--on-tertiary-container);">BEST VALUE · 66折</span>
+              <span class="tag-chip">現省 NT$500</span>
+            </div>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">純淨首購禮盒 600ml</h3>
+          </div>
+          <div>
+            <span class="tabular-figure" style="font-size:1.75rem; color:var(--tertiary);">NT$1,000</span>
+            <span style="font-size:0.875rem; text-decoration:line-through; color:var(--on-surface-variant); margin-left:var(--space-xs);">原價 $1,500</span>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface);">含 <strong>250ml 洗髮精 + 250ml 沐浴乳 + 100ml 護髮精華</strong>，附可重複使用布袋或 FSC 紙盒。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Configurator & Live SVG Bottle Laser Engraving -->
+      <div class="configurator-grid">
+        <div class="card card-wrapper" style="display:grid; gap:var(--space-lg);">
+          <div class="control-group">
+            <span class="control-label">1. 選擇購買方案</span>
+            <div class="segmented-grid">
+              <button type="button" id="plan-giftbox" class="choice-btn is-active" onclick="selectPlan('giftbox')">
+                <strong>純淨首購禮盒 (600ml)</strong>
+                <span class="choice-sub">NT$1,000（享 66 折 · 含三支專屬瓶）</span>
+              </button>
+              <button type="button" id="plan-single" class="choice-btn" onclick="selectPlan('single')">
+                <strong>單瓶精選容量</strong>
+                <span class="choice-sub">每 100ml 統一計價 NT$250</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="single-options-wrap" class="control-group is-hidden">
+            <span class="control-label">2. 選擇單瓶品項與容量</span>
+            <div class="segmented-3" style="margin-bottom:var(--space-xs);">
+              <button type="button" id="cat-shampoo" class="choice-btn is-active" onclick="selectCategory('洗髮精')">
+                <strong>洗髮精</strong>
+                <span class="choice-sub">頭皮淨化養護</span>
+              </button>
+              <button type="button" id="cat-body" class="choice-btn" onclick="selectCategory('沐浴乳')">
+                <strong>沐浴乳</strong>
+                <span class="choice-sub">柔潤植萃潔淨</span>
+              </button>
+              <button type="button" id="cat-cond" class="choice-btn" onclick="selectCategory('護髮精華')">
+                <strong>護髮精華</strong>
+                <span class="choice-sub">絲滑鎖水修護</span>
+              </button>
+            </div>
+            <div class="segmented-3">
+              <button type="button" id="vol-50" class="choice-btn" onclick="selectVolume(50)">
+                <strong>50ml</strong>
+                <span class="choice-sub">NT$125</span>
+              </button>
+              <button type="button" id="vol-100" class="choice-btn is-active" onclick="selectVolume(100)">
+                <strong>100ml</strong>
+                <span class="choice-sub">NT$250</span>
+              </button>
+              <button type="button" id="vol-250" class="choice-btn" onclick="selectVolume(250)">
+                <strong>250ml</strong>
+                <span class="choice-sub">NT$625</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">選擇對應植萃香調</span>
+            <div class="segmented-grid" id="config-scent-grid">
+              <button type="button" id="scent-btn-coffee" class="choice-btn is-active" onclick="selectConfigScent('coffee')">
+                <strong>咖啡因木質香</strong>
+                <span class="choice-sub">沉穩大地 · 強韌髮根</span>
+              </button>
+              <button type="button" id="scent-btn-tea" class="choice-btn" onclick="selectConfigScent('tea')">
+                <strong>綠茶清新香</strong>
+                <span class="choice-sub">透氣森林 · 清爽舒暢</span>
+              </button>
+              <button type="button" id="scent-btn-rose" class="choice-btn" onclick="selectConfigScent('rose')">
+                <strong>玫瑰純淨花香</strong>
+                <span class="choice-sub">真摯儀式 · 溫柔護色</span>
+              </button>
+              <button type="button" id="scent-btn-bamboo" class="choice-btn" onclick="selectConfigScent('bamboo')">
+                <strong>竹萃自然香</strong>
+                <span class="choice-sub">純淨水潤 · 輕盈保濕</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="engraving-input" class="control-label">專屬外瓶雷射刻字（免費客製，限 12 字元）</label>
+            <input id="engraving-input" type="text" class="text-input" maxlength="12" value="PURE 2026" oninput="updateEngraving(this.value)" placeholder="輸入英文、數字或中文暱稱">
+            <span class="control-hint">精準雷射於竹製瓶蓋或無標籤空白區域，絕不遮蔽法定全成分與批號標示。</span>
+            <div class="chip-row">
+              <button type="button" class="mini-chip" onclick="setEngravingPreset('PURE 2026')">PURE 2026</button>
+              <button type="button" class="mini-chip" onclick="setEngravingPreset('O\'RIGHT GREEN')">O'RIGHT GREEN</button>
+              <button type="button" class="mini-chip" onclick="setEngravingPreset('林間微風')">林間微風</button>
+              <button type="button" class="mini-chip" onclick="setEngravingPreset('')">留白不刻字</button>
+            </div>
+          </div>
+
+          <label class="toggle-row" for="byob-toggle">
+            <input id="byob-toggle" type="checkbox" class="toggle-checkbox" onchange="toggleByob(this.checked)">
+            <div>
+              <strong>自帶專屬容器回填折抵（現折 NT$20）</strong>
+              <div class="control-hint">持歐萊德指定循環空瓶或經現場 UV 消毒驗收之自備容器回填，單次消費立即折抵 NT$20 並累計減碳克數。</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Right Column: Live SVG Bottle Preview + Pricing Breakdown -->
+        <div class="card preview-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono-label">LIVE BOTTLE &amp; LASER PREVIEW</span>
+            <span id="preview-scent-badge" class="tag-chip is-green">咖啡因木質香</span>
+          </div>
+
+          <div class="bottle-stage" id="bottle-svg-stage" aria-label="外瓶雷射刻字即時預覽圖"></div>
+
+          <div class="price-breakdown">
+            <div class="price-line">
+              <span>所選方案</span>
+              <strong id="summary-plan-text">純淨首購禮盒（600ml 全套組）</strong>
+            </div>
+            <div class="price-line">
+              <span>商品定價／原價基準</span>
+              <span id="summary-base-price" class="tabular-figure">NT$1,500</span>
+            </div>
+            <div class="price-line">
+              <span>首購禮盒 66 折優惠</span>
+              <span id="summary-bundle-discount" style="color:var(--positive); font-weight:700;">- NT$500</span>
+            </div>
+            <div class="price-line">
+              <span>自帶專屬容器回填折扣</span>
+              <span id="summary-byob-discount" style="color:var(--on-surface-variant);">NT$0</span>
+            </div>
+            <div class="price-line">
+              <span>預計減少碳排與塑料</span>
+              <span id="summary-carbon-saved" style="color:var(--tertiary); font-weight:700;">約減少 480g 碳足跡</span>
+            </div>
+            <div class="price-total">
+              <strong>預估現場結帳金額</strong>
+              <span id="summary-final-price" class="tabular-figure price-total-num">NT$1,000</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="scrollToSection('booking-section')">
+            <i data-lucide="calendar-check" aria-hidden="true"></i>
+            <span>帶著這組配置預約東區快閃體驗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Pop-Up Info & Reservation -->
+    <section id="booking-section" class="section-block" aria-labelledby="booking-heading">
+      <div>
+        <p class="kicker"><span class="kicker-latin">STEP 03 · EAST TAIPEI POP-UP RESERVATION</span> <span>快閃門市資訊與預約</span></p>
+        <h2 id="booking-heading" class="section-title">預約台北東區「純淨裸填所」21 天限定體驗</h2>
+        <p class="lead-copy" style="margin-bottom:0;">
+          透過線上預約分流機制，確保每位來訪者都能享有從容的一對一香味顧問陪伴與專屬雷射刻字服務。
+        </p>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Pop-up Details & 5-Step Journey -->
+        <div class="card" style="display:grid; gap:var(--space-lg);">
+          <div style="display:grid; gap:var(--space-xs); padding-bottom:var(--space-md); border-bottom:var(--border-soft);">
+            <span class="mono-label">STORE LOCATION &amp; HOURS</span>
+            <h3 class="subhead" style="margin:0;">歐萊德 O'right「純淨裸填所」台北東區快閃店</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              地址：台北市大安區敦化南路一段巷弄概念空間（捷運忠孝敦化站 2 號出口步行 3 分鐘）<br>
+              展期：2026/12/28 – 2027/01/17（期間限定 21 天｜每日 12:00 – 21:00）
+            </p>
+          </div>
+
+          <div>
+            <span class="mono-label" style="display:block; margin-bottom:var(--space-md);">ON-SITE EXPERIENCE FLOW</span>
+            <ol class="workflow-list">
+              <li class="workflow-item">
+                <span class="step-badge">01</span>
+                <div>
+                  <strong>線上心理測驗與時段預約</strong>
+                  <div class="control-hint">帶著你的「命定髮香」結果到店報到，免去人潮久候。</div>
+                </div>
+              </li>
+              <li class="workflow-item">
+                <span class="step-badge">02</span>
+                <div>
+                  <strong>香味顧問一對一試香確認</strong>
+                  <div class="control-hint">於專屬試香區比較四款植萃氣味，微調最適合的洗沐搭配。</div>
+                </div>
+              </li>
+              <li class="workflow-item">
+                <span class="step-badge">03</span>
+                <div>
+                  <strong>GMP 安心封裝與容器 UV 消毒</strong>
+                  <div class="control-hint">所有配方均於綠建築 GMP 廠完成把關與產品登錄；自帶空瓶現場通過 UV 殺菌與潔淨驗收立即現折 NT$20。</div>
+                </div>
+              </li>
+              <li class="workflow-item">
+                <span class="step-badge">04</span>
+                <div>
+                  <strong>專屬外瓶雷射刻字與禮盒組裝</strong>
+                  <div class="control-hint">於空白處雷射刻字並置入可重複使用布袋或 FSC 再生紙盒，保留完整成分與批號標示。</div>
+                </div>
+              </li>
+              <li class="workflow-item">
+                <span class="step-badge">05</span>
+                <div>
+                  <strong>LINE 掃碼累計減碳與正裝導購</strong>
+                  <div class="control-hint">支援 Apple Pay / LINE Pay 快速結帳，LINE 官方帳號即時紀錄減碳克數並領取官網與百貨專櫃正裝回購禮遇。</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Reservation Form & Live Pass -->
+        <div class="card card-wrapper" style="box-shadow:var(--shadow-soft);">
+          <div id="booking-form-wrap" class="form-grid">
+            <div>
+              <span class="mono-label">RESERVE YOUR SESSION</span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">填寫專屬體驗預約單</h3>
+            </div>
+
+            <div class="form-row-2">
+              <div class="control-group">
+                <label for="book-name" class="control-label">預約人姓名 / 暱稱</label>
+                <input id="book-name" type="text" class="text-input" placeholder="例如：林詩綺" oninput="clearBookingError()">
+              </div>
+              <div class="control-group">
+                <label for="book-contact" class="control-label">聯絡手機或 Email</label>
+                <input id="book-contact" type="text" class="text-input" placeholder="0912-345-678 或 Email" oninput="clearBookingError()">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="control-group">
+                <label for="book-date" class="control-label">選擇體驗日期（21天內）</label>
+                <select id="book-date" class="select-input"></select>
+              </div>
+              <div class="control-group">
+                <label for="book-slot" class="control-label">選擇預約時段</label>
+                <select id="book-slot" class="select-input">
+                  <option value="12:00–14:00 午間陽光場">12:00–14:00 午間陽光場</option>
+                  <option value="14:00–17:00 午後慢活場" selected>14:00–17:00 午後慢活場</option>
+                  <option value="17:00–19:00 傍晚微風場">17:00–19:00 傍晚微風場</option>
+                  <option value="19:00–21:00 夜間療癒場">19:00–21:00 夜間療癒場</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">已同步之專屬體驗配置</span>
+              <div id="booking-sync-summary" style="background-color:var(--background); padding:var(--space-md); border-radius:var(--rounded); font-size:0.9rem; display:grid; gap:4px;">
+                <div>命定香調：<strong id="sync-scent">咖啡因木質香</strong></div>
+                <div>選擇方案：<strong id="sync-plan">純淨首購禮盒（600ml）</strong></div>
+                <div>雷射刻字：<strong id="sync-engraving">PURE 2026</strong></div>
+                <div>預估金額：<strong id="sync-price" style="color:var(--primary);">NT$1,000</strong></div>
+              </div>
+            </div>
+
+            <p id="booking-error" class="inline-feedback is-error" style="margin:0;"></p>
+
+            <button type="button" class="btn btn-primary" onclick="submitBooking()">
+              <i data-lucide="ticket" aria-hidden="true"></i>
+              <span>確認預約東區快閃體驗</span>
+            </button>
+          </div>
+
+          <!-- Digital Pass after Booking -->
+          <div id="booking-pass-wrap" class="pass-card is-hidden" aria-live="polite">
+            <div class="pass-header">
+              <div>
+                <span class="mono-label" style="color:var(--primary);">CONFIRMED DIGITAL PASS</span>
+                <h3 class="subhead" style="margin:2px 0 0;">純淨裸填所｜專屬體驗通行證</h3>
+              </div>
+              <span id="pass-code" class="tag-chip is-green">OR-2026-0001</span>
+            </div>
+
+            <div class="pass-details">
+              <div>
+                <span class="mono-label">GUEST</span>
+                <div><strong id="pass-name">—</strong></div>
+              </div>
+              <div>
+                <span class="mono-label">CONTACT</span>
+                <div><strong id="pass-contact">—</strong></div>
+              </div>
+              <div>
+                <span class="mono-label">DATE &amp; SLOT</span>
+                <div><strong id="pass-datetime">—</strong></div>
+              </div>
+              <div>
+                <span class="mono-label">SCENT &amp; PLAN</span>
+                <div><strong id="pass-plan">—</strong></div>
+              </div>
+              <div>
+                <span class="mono-label">LASER ENGRAVING</span>
+                <div><strong id="pass-engraving">—</strong></div>
+              </div>
+              <div>
+                <span class="mono-label">ESTIMATED TOTAL</span>
+                <div><strong id="pass-price" style="color:var(--primary);">—</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); background-color:var(--surface-container-low); padding:var(--space-md); border-radius:var(--rounded);">
+              <div style="font-size:0.875rem;">
+                <strong>報到提示：</strong>請於預約時段抵達台北東區快閃店出示此通行證畫面，完成體驗並掃描 LINE 會員卡即可累計減碳克數。
+              </div>
+              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex-shrink:0;">
+                <rect width="56" height="56" rx="6" fill="var(--background)"/>
+                <rect x="6" y="6" width="14" height="14" rx="2" fill="var(--on-surface)"/>
+                <rect x="10" y="10" width="6" height="6" fill="var(--background)"/>
+                <rect x="36" y="6" width="14" height="14" rx="2" fill="var(--on-surface)"/>
+                <rect x="40" y="10" width="6" height="6" fill="var(--background)"/>
+                <rect x="6" y="36" width="14" height="14" rx="2" fill="var(--on-surface)"/>
+                <rect x="10" y="40" width="6" height="6" fill="var(--background)"/>
+                <rect x="24" y="8" width="6" height="6" fill="var(--primary)"/>
+                <rect x="24" y="20" width="8" height="8" fill="var(--on-surface)"/>
+                <rect x="36" y="26" width="14" height="6" fill="var(--tertiary)"/>
+                <rect x="24" y="36" width="6" height="14" fill="var(--on-surface)"/>
+                <rect x="36" y="38" width="12" height="12" rx="2" fill="var(--primary)"/>
+              </svg>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="editBooking()">修改預約資訊</button>
+              <button type="button" id="cancel-booking-btn" class="btn btn-ghost" onclick="cancelBooking(this)">取消預約</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>歐萊德 O'right「純淨裸填所」互動企劃網站</strong> · 台北東區 21 天永續植萃快閃概念
+      </div>
+      <div>
+        產品成分與法規設計參考：歐萊德綠色研發資料、CMoney Z世代消費趨勢報告、臺灣《化粧品衛生安全管理法》合規評估
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENT_PROFILES = {
+      coffee: {
+        id: `coffee`,
+        code: `NO.01 · WOODY CAFFEINE`,
+        name: `咖啡因木質香`,
+        persona: `沉穩大地系`,
+        tags: [`#沉穩內斂`, `#職人節奏`, `#循環再造`],
+        manifesto: `你在喧囂裡總能保持自己的步調，喜歡有故事、經過時間沉澱的真實質感。`,
+        notes: `前調為微苦暖烘的台灣古坑咖啡殼萃香，中調揉合生薑與大地草本辛暖，尾韻沉澱為安定的雪松木質氣息。`,
+        ingredients: `台灣古坑原生咖啡殼超音波萃取咖啡因、生薑、繡線菊、毬果紫堇，深層養護頭皮並強韌髮根。`,
+        eco: `以農產廢棄咖啡渣轉化為活性植萃與再生包裝原料，再生塑料瓶身有效減少約 80% 碳排放。`,
+        products: `歐萊德 咖啡因洗髮精 × 白茶萃沐浴乳 × 咖啡因養髮液`,
+        productDesc: `綠建築 GMP 工廠預填密封上市，完整建立 16 項 PIF 安全資訊檔案，適合追求強健頭皮與質感木質調的你。`,
+        bottleColor: `var(--bottle-wood)`,
+        radar: [96, 58, 34, 62, 92]
+      },
+      tea: {
+        id: `tea`,
+        code: `NO.02 · FRESH GREEN TEA`,
+        name: `綠茶清新香`,
+        persona: `透氣森林系`,
+        tags: [`#極簡鬆弛`, `#城市慢活`, `#綠電製造`],
+        manifesto: `你不喜歡過度裝飾，偏愛空氣感與留白，讓身心在每個呼吸之間回到最乾淨的狀態。`,
+        notes: `前調是剛摘下的台灣有機茶葉清冽茶氣，中調展開乾淨透氣的白茶與草本韻味，尾韻如晨間微風般清爽。`,
+        ingredients: `有機認證綠茶植萃搭配胺基酸系與葡萄糖苷系天然來源起泡成分，溫和淨化頭皮油脂、清爽不緊繃。`,
+        eco: `於亞洲首座綠建築 GMP 工廠以 100% 太陽能與風力綠電生產，堅持 16FREE 無風險化學成分。`,
+        products: `歐萊德 綠茶洗髮精 × 白茶萃沐浴乳 × 零度C頭皮護理精華`,
+        productDesc: `洗後散發宛如剛洗過白襯衫般的透氣茶香，徹底卸除都市忙碌後的悶熱與疲憊。`,
+        bottleColor: `var(--bottle-tea)`,
+        radar: [54, 96, 48, 86, 78]
+      },
+      rose: {
+        id: `rose`,
+        code: `NO.03 · PURE WILD ROSE`,
+        name: `玫瑰純淨花香`,
+        persona: `真摯儀式系`,
+        tags: [`#溫柔堅毅`, `#質感儀式`, `#零動物實驗`],
+        manifesto: `你重視生活中的每一次微小儀式，溫柔卻很有主見，願意為認同的純淨理念買單。`,
+        notes: `前調帶有清晨露水般的淡雅果香，中調綻放不甜膩的曠野紫玫瑰與香檳玫瑰層次，尾韻柔和貼合肌膚。`,
+        ingredients: `天然玫瑰植萃精華結合植物保濕因子，水漾修護乾燥毛鱗片，賦予染燙受損髮絲彈韌光澤。`,
+        eco: `全素植萃配方並堅持不做動物實驗，透過替代性功效驗證與安全資料簽署守護人與環境。`,
+        products: `歐萊德 曠野玫瑰 / 香檳玫瑰護色洗髮精 × 玫瑰純淨護髮精華`,
+        productDesc: `在熱氣氤氳的夜晚展開專屬花瓣香氛浴，把日常洗沐升級為寵愛自己的高質感 Me-Time。`,
+        bottleColor: `var(--bottle-rose)`,
+        radar: [44, 62, 98, 74, 88]
+      },
+      bamboo: {
+        id: `bamboo`,
+        code: `NO.04 · NATURAL BAMBOO`,
+        name: `竹萃自然香`,
+        persona: `純淨水潤系`,
+        tags: [`#原生純淨`, `#減塑行動`, `#水潤平衡`],
+        manifesto: `你嚮往接近土地與山林的純粹生活，相信日常消費的每一次「減法」，都是給地球最好的禮物。`,
+        notes: `前調如雨後竹林的青翠露水，中調融合竹葉植物水氣與淡淡木質甜韻，尾韻清澈透明、零人工香精負擔。`,
+        ingredients: `台灣在地竹葉低溫超臨界萃取精華與植物甘油，深層補水保濕，讓髮絲與肌膚維持輕盈水潤平衡。`,
+        eco: `搭配歐萊德首創天然孟宗竹蓋與自帶專屬容器回填折抵 NT$20，真正實現源頭減塑與資源循環。`,
+        products: `歐萊德 竹萃保濕洗髮精 × 竹菁萃保濕沐浴乳 × 竹萃護髮精華`,
+        productDesc: `適合敏弱與偏乾髮膚，洗後呈現毫無負擔的自然露水氣息，與台北東區純淨裸填理念完美契合。`,
+        bottleColor: `var(--bottle-bamboo)`,
+        radar: [66, 82, 52, 98, 80]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        dimension: `生活型態 · Q1 / 05`,
+        title: `忙碌的平日早晨，你最渴望以什麼樣的狀態開啟這一天？`,
+        options: [
+          {
+            letter: `A`,
+            title: `像手沖黑咖啡一樣清醒俐落`,
+            desc: `戴上耳機整理待辦清單，用專注與沉穩節奏迎接挑戰。`,
+            weights: { coffee: 3, bamboo: 1 }
+          },
+          {
+            letter: `B`,
+            title: `泡一杯溫熱的高山綠茶留白呼吸`,
+            desc: `給自己十分鐘放空、拉筋，不被訊息追著跑。`,
+            weights: { tea: 3, bamboo: 1 }
+          },
+          {
+            letter: `C`,
+            title: `換上喜歡穿搭並帶點微香出門`,
+            desc: `用精緻的日常儀式感提醒自己今天也要閃閃發光。`,
+            weights: { rose: 3, coffee: 1 }
+          },
+          {
+            letter: `D`,
+            title: `拉開窗簾感受自然微風與晨光`,
+            desc: `維持簡單純淨的步調，不刻意緊繃、順應當天感受。`,
+            weights: { bamboo: 3, tea: 1 }
+          }
+        ]
+      },
+      {
+        dimension: `日常儀式感 · Q2 / 05`,
+        title: `結束一整天的奔波走進浴室，你期待水流帶給你什麼樣的療癒？`,
+        options: [
+          {
+            letter: `A`,
+            title: `溫潤沉穩的大地木質包覆感`,
+            desc: `卸下高壓緊繃，感受從頭皮到心神都被安定支撐。`,
+            weights: { coffee: 3, bamboo: 1 }
+          },
+          {
+            letter: `B`,
+            title: `沁涼潔淨的茶葉清香洗去油膩`,
+            desc: `把城市的塵埃與黏膩一掃而空，恢復輕盈透氣感。`,
+            weights: { tea: 3, rose: 0 }
+          },
+          {
+            letter: `C`,
+            title: `柔潤花瓣香氣宛如居家 SPA`,
+            desc: `細緻泡沫包裹髮絲與肌膚，讓睡前時刻充滿幸福感。`,
+            weights: { rose: 3, tea: 1 }
+          },
+          {
+            letter: `D`,
+            title: `雨後森林般的水潤無負擔`,
+            desc: `剛剛好、不搶戲的天然水氣，讓肌膚自由深呼吸。`,
+            weights: { bamboo: 3, tea: 1 }
+          }
+        ]
+      },
+      {
+        dimension: `感官場域 · Q3 / 05`,
+        title: `如果這個週末可以任選一個地方待著，你最常出現在哪裡？`,
+        options: [
+          {
+            letter: `A`,
+            title: `播著黑膠唱片的職人手沖咖啡館`,
+            desc: `木頭桌椅、烘焙豆香，適合安靜閱讀或思考靈感。`,
+            weights: { coffee: 3 }
+          },
+          {
+            letter: `B`,
+            title: `陽光穿過玻璃屋頂的植物園溫室`,
+            desc: `四周是會呼吸的綠意與茶樹草本氣息，自在又療癒。`,
+            weights: { tea: 3, bamboo: 1 }
+          },
+          {
+            letter: `C`,
+            title: `採光極佳的當代藝術展場或花藝店`,
+            desc: `在色彩、花束與細節美學之間尋找生活靈感。`,
+            weights: { rose: 3 }
+          },
+          {
+            letter: `D`,
+            title: `遠離塵囂的山間溪畔小木屋`,
+            desc: `只聽得見風吹過竹林與流水的聲音，徹底數位排毒。`,
+            weights: { bamboo: 3, coffee: 1 }
+          }
+        ]
+      },
+      {
+        dimension: `選香喜好 · Q4 / 05`,
+        title: `在挑選髮膚洗沐香氣時，哪一種「氣味質地」最像別人眼中的你？`,
+        options: [
+          {
+            letter: `A`,
+            title: `暖烘咖啡與沉穩雪松木質調`,
+            desc: `內斂有主見，是朋友心中可靠又有品味的代表。`,
+            weights: { coffee: 3 }
+          },
+          {
+            letter: `B`,
+            title: `清冽茶韻與乾淨微風皂感調`,
+            desc: `通透聰慧，自帶讓人相處起來很舒服的鬆弛感。`,
+            weights: { tea: 3 }
+          },
+          {
+            letter: `C`,
+            title: `優雅不甜膩的曠野玫瑰花香調`,
+            desc: `真誠細膩，忠於內心感受並散發溫柔堅毅氣場。`,
+            weights: { rose: 3 }
+          },
+          {
+            letter: `D`,
+            title: `晨露青竹與純淨植萃自然調`,
+            desc: `極簡純粹，不隨波逐流、喜歡回歸本質的狀態。`,
+            weights: { bamboo: 3 }
+          }
+        ]
+      },
+      {
+        dimension: `永續價值認同 · Q5 / 05`,
+        title: `比起單純看價格，Z 世代的你最容易被品牌哪一項永續行動打動？`,
+        options: [
+          {
+            letter: `A`,
+            title: `循環再造：廢棄咖啡渣也能變身永續美妝`,
+            desc: `欣賞把在地農產廢料賦予第二次生命的循環巧思。`,
+            weights: { coffee: 3, bamboo: 1 }
+          },
+          {
+            letter: `B`,
+            title: `綠色製造：100% 太陽能與風力綠電生產`,
+            desc: `支持從工廠端就真正落實零碳排放的透明承諾。`,
+            weights: { tea: 3, coffee: 1 }
+          },
+          {
+            letter: `C`,
+            title: `純淨堅持：全素配方、無動物實驗與安全檔案`,
+            desc: `在意塗抹與接觸肌膚的每一滴成分都對生命友善。`,
+            weights: { rose: 3, tea: 1 }
+          },
+          {
+            letter: `D`,
+            title: `源頭減塑：自帶容器重複裸填取代一次性瓶罐`,
+            desc: `喜歡親自參與減塑行動，看見累積的減碳克數超有成就感。`,
+            weights: { bamboo: 3, rose: 1 }
+          }
+        ]
+      }
+    ];
+
+    const appState = {
+      currentQuestion: 0,
+      answers: [null, null, null, null, null],
+      quizCompleted: false,
+      matchedScent: `coffee`,
+      viewingArchetype: `coffee`,
+      configPlan: `giftbox`,
+      configCategory: `洗髮精`,
+      configVolume: 100,
+      configScent: `coffee`,
+      engravingText: `PURE 2026`,
+      byobEnabled: false,
+      booking: null
+    };
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function computeMatchedScent() {
+      const scores = { coffee: 0, tea: 0, rose: 0, bamboo: 0 };
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const chosenIdx = appState.answers[i];
+        if (chosenIdx !== null && chosenIdx !== undefined) {
+          const opt = QUIZ_QUESTIONS[i].options[chosenIdx];
+          if (opt && opt.weights) {
+            const keys = Object.keys(opt.weights);
+            for (let k = 0; k < keys.length; k++) {
+              const scentKey = keys[k];
+              scores[scentKey] = (scores[scentKey] || 0) + opt.weights[scentKey];
+            }
+          }
+        }
+      }
+      const priority = [`coffee`, `tea`, `rose`, `bamboo`];
+      let best = `coffee`;
+      let bestScore = -1;
+      for (let i = 0; i < priority.length; i++) {
+        const key = priority[i];
+        if (scores[key] > bestScore) {
+          bestScore = scores[key];
+          best = key;
+        }
+      }
+      return best;
+    }
+
+    function renderStepCells() {
+      const cellsWrap = document.getElementById(`quiz-step-cells`);
+      const progressLabel = document.getElementById(`quiz-progress-label`);
+      if (!cellsWrap || !progressLabel) return;
+
+      const answeredCount = appState.answers.filter(function (v) { return v !== null; }).length;
+      progressLabel.textContent = `QUIZ PROGRESS · QUESTION 0${appState.currentQuestion + 1} / 05 · 已完成 ${answeredCount}/5`;
+
+      const buttons = cellsWrap.querySelectorAll(`.season-cell`);
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        btn.classList.remove(`is-prep`, `is-peak`);
+        if (i === appState.currentQuestion) {
+          btn.classList.add(`is-peak`);
+          btn.setAttribute(`aria-current`, `step`);
+        } else if (appState.answers[i] !== null) {
+          btn.classList.add(`is-prep`);
+          btn.removeAttribute(`aria-current`);
+        } else {
+          btn.removeAttribute(`aria-current`);
+        }
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[appState.currentQuestion];
+      const dimEl = document.getElementById(`q-dimension`);
+      const statusEl = document.getElementById(`q-answered-status`);
+      const titleEl = document.getElementById(`q-title`);
+      const optionsEl = document.getElementById(`q-options`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (!q || !dimEl || !statusEl || !titleEl || !optionsEl || !prevBtn || !nextBtn) return;
+
+      dimEl.textContent = q.dimension;
+      titleEl.textContent = q.title;
+      const currentAns = appState.answers[appState.currentQuestion];
+      statusEl.textContent = currentAns !== null ? `已選擇選項 ${q.options[currentAns].letter}` : `請選擇最貼近你直覺的選項`;
+
+      optionsEl.innerHTML = ``;
+      for (let idx = 0; idx < q.options.length; idx++) {
+        const opt = q.options[idx];
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `option-card` + (currentAns === idx ? ` is-selected` : ``);
+        btn.setAttribute(`aria-pressed`, currentAns === idx ? `true` : `false`);
+        btn.onclick = (function (choiceIndex) {
+          return function () { selectOption(choiceIndex); };
+        })(idx);
+
+        const letterSpan = document.createElement(`span`);
+        letterSpan.className = `option-letter`;
+        letterSpan.textContent = `OPTION ${opt.letter}`;
+
+        const titleSpan = document.createElement(`span`);
+        titleSpan.className = `option-title`;
+        titleSpan.textContent = opt.title;
+
+        const descSpan = document.createElement(`span`);
+        descSpan.className = `option-desc`;
+        descSpan.textContent = opt.desc;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(titleSpan);
+        btn.appendChild(descSpan);
+        optionsEl.appendChild(btn);
+      }
+
+      prevBtn.disabled = appState.currentQuestion === 0;
+      const isLast = appState.currentQuestion === QUIZ_QUESTIONS.length - 1;
+      nextBtn.textContent = isLast ? `揭曉我的命定髮香` : `下一題`;
+      nextBtn.disabled = currentAns === null;
+
+      renderStepCells();
+    }
+
+    function selectOption(choiceIndex) {
+      appState.answers[appState.currentQuestion] = choiceIndex;
+      renderQuestion();
+
+      const allAnswered = appState.answers.every(function (v) { return v !== null; });
+      if (appState.currentQuestion < QUIZ_QUESTIONS.length - 1) {
+        setTimeout(function () {
+          if (appState.currentQuestion < QUIZ_QUESTIONS.length - 1) {
+            appState.currentQuestion += 1;
+            renderQuestion();
+            persistState();
+          }
+        }, 200);
+      } else if (allAnswered) {
+        appState.quizCompleted = true;
+        appState.matchedScent = computeMatchedScent();
+        appState.viewingArchetype = appState.matchedScent;
+        appState.configScent = appState.matchedScent;
+        renderResult();
+        renderConfigurator();
+        persistState();
+        setTimeout(function () {
+          scrollToSection(`result-section`);
+        }, 160);
+      } else {
+        persistState();
+      }
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuestion > 0) {
+        appState.currentQuestion -= 1;
+        renderQuestion();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.answers[appState.currentQuestion] === null) return;
+      if (appState.currentQuestion < QUIZ_QUESTIONS.length - 1) {
+        appState.currentQuestion += 1;
+        renderQuestion();
+        persistState();
+      } else {
+        const missing = appState.answers.findIndex(function (v) { return v === null; });
+        if (missing !== -1) {
+          appState.currentQuestion = missing;
+          renderQuestion();
+          return;
+        }
+        appState.quizCompleted = true;
+        appState.matchedScent = computeMatchedScent();
+        appState.viewingArchetype = appState.matchedScent;
+        appState.configScent = appState.matchedScent;
+        renderResult();
+        renderConfigurator();
+        persistState();
+        scrollToSection(`result-section`);
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < QUIZ_QUESTIONS.length) {
+        appState.currentQuestion = idx;
+        renderQuestion();
+        persistState();
+      }
+    }
+
+    function revealAllOptionsPreview() {
+      appState.viewingArchetype = appState.quizCompleted ? appState.matchedScent : `coffee`;
+      renderResult();
+      scrollToSection(`result-section`);
+    }
+
+    function retakeQuiz() {
+      appState.answers = [null, null, null, null, null];
+      appState.currentQuestion = 0;
+      appState.quizCompleted = false;
+      const resultSec = document.getElementById(`result-section`);
+      if (resultSec) resultSec.classList.add(`is-hidden`);
+      renderQuestion();
+      persistState();
+      scrollToSection(`quiz-section`);
+    }
+
+    function switchArchetypeTab(scentId) {
+      appState.viewingArchetype = scentId;
+      renderResult();
+    }
+
+    function buildRadarSvg(values) {
+      const labels = [`木質沉穩`, `茶韻清新`, `純淨花香`, `水潤自然`, `持香續航`];
+      const cx = 160;
+      const cy = 138;
+      const radius = 84;
+      const levels = [0.25, 0.5, 0.75, 1.0];
+
+      function pointAt(idx, ratio) {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / 5);
+        return {
+          x: (cx + Math.cos(angle) * radius * ratio).toFixed(1),
+          y: (cy + Math.sin(angle) * radius * ratio).toFixed(1)
+        };
+      }
+
+      let gridPolygons = ``;
+      for (let l = 0; l < levels.length; l++) {
+        const pts = [];
+        for (let i = 0; i < 5; i++) {
+          const p = pointAt(i, levels[l]);
+          pts.push(`${p.x},${p.y}`);
+        }
+        gridPolygons += `<polygon points="${pts.join(` `)}" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      }
+
+      let axes = ``;
+      let textLabels = ``;
+      const dataPts = [];
+      let dots = ``;
+
+      for (let i = 0; i < 5; i++) {
+        const edge = pointAt(i, 1);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${edge.x}" y2="${edge.y}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+
+        const lbl = pointAt(i, 1.26);
+        const anchor = i === 0 ? `middle` : (i === 1 || i === 2 ? `start` : `end`);
+        const dy = i === 0 ? `-4` : (i === 2 || i === 3 ? `8` : `4`);
+        textLabels += `<text x="${lbl.x}" y="${Number(lbl.y) + Number(dy)}" text-anchor="${anchor}" fill="var(--on-surface)" font-size="11.5" font-weight="600">${labels[i]}</text>`;
+
+        const valRatio = (values[i] || 50) / 100;
+        const dp = pointAt(i, valRatio);
+        dataPts.push(`${dp.x},${dp.y}`);
+        dots += `<circle cx="${dp.x}" cy="${dp.y}" r="4" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5"/>`;
+      }
+
+      return `<svg viewBox="0 0 320 276" width="320" height="276" role="img" aria-label="香氣五維氣場雷達圖">
+        ${gridPolygons}
+        ${axes}
+        <polygon points="${dataPts.join(` `)}" fill="var(--primary)" fill-opacity="0.24" stroke="var(--primary)" stroke-width="2.2"/>
+        ${dots}
+        ${textLabels}
+      </svg>`;
+    }
+
+    function renderResult() {
+      const resultSec = document.getElementById(`result-section`);
+      const switcherEl = document.getElementById(`archetype-switcher`);
+      const modeBadge = document.getElementById(`result-mode-badge`);
+      const codeEl = document.getElementById(`res-code`);
+      const titleEl = document.getElementById(`res-title`);
+      const matchPill = document.getElementById(`res-match-pill`);
+      const tagsEl = document.getElementById(`res-tags`);
+      const manifestoEl = document.getElementById(`res-manifesto`);
+      const notesEl = document.getElementById(`res-notes`);
+      const ingEl = document.getElementById(`res-ingredients`);
+      const ecoEl = document.getElementById(`res-eco`);
+      const prodEl = document.getElementById(`res-products`);
+      const prodDescEl = document.getElementById(`res-product-desc`);
+      const radarEl = document.getElementById(`radar-container`);
+      const copyFb = document.getElementById(`copy-feedback`);
+
+      if (!resultSec || !switcherEl || !titleEl || !radarEl) return;
+      resultSec.classList.remove(`is-hidden`);
+      if (copyFb) copyFb.textContent = ``;
+
+      const profile = SCENT_PROFILES[appState.viewingArchetype] || SCENT_PROFILES.coffee;
+
+      if (modeBadge) {
+        modeBadge.textContent = appState.quizCompleted ? `YOUR QUIZ RESULT · 測驗完成` : `SCENT ARCHETYPE PREVIEW · 香調圖鑑預覽`;
+      }
+
+      const order = [`coffee`, `tea`, `rose`, `bamboo`];
+      switcherEl.innerHTML = ``;
+      for (let i = 0; i < order.length; i++) {
+        const key = order[i];
+        const p = SCENT_PROFILES[key];
+        const tab = document.createElement(`button`);
+        tab.type = `button`;
+        tab.className = `arch-tab` + (key === appState.viewingArchetype ? ` is-active` : ``);
+        tab.setAttribute(`role`, `tab`);
+        tab.setAttribute(`aria-selected`, key === appState.viewingArchetype ? `true` : `false`);
+        const starText = (appState.quizCompleted && key === appState.matchedScent) ? `（你的命定）` : ``;
+        tab.textContent = `${p.name}${starText}`;
+        tab.onclick = (function (k) {
+          return function () { switchArchetypeTab(k); };
+        })(key);
+        switcherEl.appendChild(tab);
+      }
+
+      if (codeEl) codeEl.textContent = `${profile.code} · ${profile.persona}`;
+      titleEl.textContent = `${profile.name}｜${profile.persona}`;
+
+      if (matchPill) {
+        if (appState.quizCompleted && profile.id === appState.matchedScent) {
+          matchPill.textContent = `你的測驗命定`;
+          matchPill.classList.remove(`is-hidden`);
+        } else {
+          matchPill.classList.add(`is-hidden`);
+        }
+      }
+
+      if (tagsEl) {
+        tagsEl.innerHTML = ``;
+        for (let t = 0; t < profile.tags.length; t++) {
+          const span = document.createElement(`span`);
+          span.className = `tag-chip`;
+          span.textContent = profile.tags[t];
+          tagsEl.appendChild(span);
+        }
+      }
+
+      if (manifestoEl) manifestoEl.textContent = profile.manifesto;
+      if (notesEl) notesEl.textContent = profile.notes;
+      if (ingEl) ingEl.textContent = profile.ingredients;
+      if (ecoEl) ecoEl.textContent = profile.eco;
+      if (prodEl) prodEl.textContent = profile.products;
+      if (prodDescEl) prodDescEl.textContent = profile.productDesc;
+
+      radarEl.innerHTML = buildRadarSvg(profile.radar);
+    }
+
+    function applyResultToConfigurator() {
+      appState.configScent = appState.viewingArchetype;
+      renderConfigurator();
+      persistState();
+      scrollToSection(`configurator-section`);
+    }
+
+    function copyResultSummary() {
+      const profile = SCENT_PROFILES[appState.viewingArchetype] || SCENT_PROFILES.coffee;
+      const summary = `我在歐萊德 O'right「純淨裸填所」測出的命定髮香是【${profile.name}｜${profile.persona}】${profile.tags.join(` `)}！推薦組合：${profile.products}。台北東區 21 天快閃店每 100ml NT$250，首購禮盒 600ml 只要 NT$1,000！`;
+      const fb = document.getElementById(`copy-feedback`);
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(summary).then(function () {
+          if (fb) fb.textContent = `已複製你的命定髮香解析，歡迎貼上分享至社群！`;
+        }).catch(function () {
+          if (fb) fb.textContent = `你的命定髮香：【${profile.name}】— ${profile.products}`;
+        });
+      } else {
+        if (fb) fb.textContent = `你的命定髮香：【${profile.name}】— ${profile.products}`;
+      }
+    }
+
+    /* Configurator Logic */
+    function selectPlan(plan) {
+      appState.configPlan = plan;
+      renderConfigurator();
+      persistState();
+    }
+
+    function selectCategory(cat) {
+      appState.configCategory = cat;
+      renderConfigurator();
+      persistState();
+    }
+
+    function selectVolume(vol) {
+      appState.configVolume = vol;
+      renderConfigurator();
+      persistState();
+    }
+
+    function selectConfigScent(scentKey) {
+      appState.configScent = scentKey;
+      renderConfigurator();
+      persistState();
+    }
+
+    function updateEngraving(val) {
+      appState.engravingText = String(val || ``).slice(0, 12);
+      renderConfigurator();
+      persistState();
+    }
+
+    function setEngravingPreset(val) {
+      appState.engravingText = val;
+      const input = document.getElementById(`engraving-input`);
+      if (input) input.value = val;
+      renderConfigurator();
+      persistState();
+    }
+
+    function toggleByob(checked) {
+      appState.byobEnabled = Boolean(checked);
+      renderConfigurator();
+      persistState();
+    }
+
+    function escapeSvgText(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function buildBottleSvg(profile, engraving, plan, vol) {
+      const safeText = escapeSvgText(engraving.trim());
+      const capText = safeText || `O'RIGHT`;
+      const sizeLabel = plan === `giftbox` ? `250ML × 2 + 100ML` : `${vol}ML`;
+      const isEngraved = Boolean(safeText);
+
+      return `<svg viewBox="0 0 260 270" width="240" height="250" role="img" aria-label="歐萊德專屬外瓶與雷射刻字預覽">
+        <!-- Soft base shadow -->
+        <ellipse cx="130" cy="252" rx="64" ry="8" fill="var(--surface-container-high)"/>
+
+        <!-- Pump neck -->
+        <rect x="116" y="34" width="28" height="16" rx="3" fill="var(--on-surface-variant)"/>
+        <path d="M126 16 H156 C160 16 162 19 162 22 V28 H118 V22 C118 18 121 16 126 16 Z" fill="var(--on-surface)"/>
+
+        <!-- Natural Bamboo Cap (Laser Engraving Zone) -->
+        <rect x="104" y="48" width="52" height="24" rx="5" fill="var(--cap-bamboo)"/>
+        <line x1="106" y1="54" x2="154" y2="54" stroke="var(--tertiary)" stroke-opacity="0.3" stroke-width="1"/>
+
+        <!-- Bottle Shoulder & Body -->
+        <path d="M90 88 C90 76 104 72 114 72 H146 C156 72 170 76 170 88 V232 C170 242 162 248 152 248 H108 C98 248 90 242 90 232 Z" fill="${profile.bottleColor}"/>
+        <path d="M100 94 V234" stroke="var(--background)" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Laser Engraving Blank Zone (Upper Chest) -->
+        <rect x="98" y="92" width="64" height="32" rx="4" fill="var(--background)" fill-opacity="0.14" stroke="var(--background)" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+        <text x="130" y="106" text-anchor="middle" fill="var(--background)" font-size="8" font-family="var(--font-label)" opacity="0.85">${isEngraved ? `LASER ENGRAVED` : `NO ENGRAVING`}</text>
+        <text x="130" y="119" text-anchor="middle" fill="var(--background)" font-size="11.5" font-weight="700" font-family="var(--font-headline)">${escapeSvgText(capText)}</text>
+
+        <!-- Compliant GMP Label & Batch Zone (Always Preserved) -->
+        <rect x="97" y="136" width="66" height="92" rx="5" fill="var(--background)"/>
+        <text x="130" y="153" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700" font-family="var(--font-headline)">O'right</text>
+        <text x="130" y="168" text-anchor="middle" fill="var(--on-surface)" font-size="9.5" font-weight="700">${escapeSvgText(profile.name)}</text>
+        <line x1="106" y1="176" x2="154" y2="176" stroke="var(--outline-variant)" stroke-width="1"/>
+        <text x="130" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-size="8" font-family="var(--font-label)">${sizeLabel}</text>
+        <text x="130" y="204" text-anchor="middle" fill="var(--secondary)" font-size="7.2" font-family="var(--font-label)">GMP · PIF VERIFIED</text>
+        <text x="130" y="218" text-anchor="middle" fill="var(--tertiary)" font-size="7" font-family="var(--font-label)">LOT 2612-TW01</text>
+      </svg>`;
+    }
+
+    function renderConfigurator() {
+      const planGiftBtn = document.getElementById(`plan-giftbox`);
+      const planSingleBtn = document.getElementById(`plan-single`);
+      const singleWrap = document.getElementById(`single-options-wrap`);
+      const byobToggle = document.getElementById(`byob-toggle`);
+      const engravingInput = document.getElementById(`engraving-input`);
+      const stageEl = document.getElementById(`bottle-svg-stage`);
+      const badgeEl = document.getElementById(`preview-scent-badge`);
+
+      if (!planGiftBtn || !planSingleBtn || !singleWrap || !stageEl) return;
+
+      planGiftBtn.classList.toggle(`is-active`, appState.configPlan === `giftbox`);
+      planSingleBtn.classList.toggle(`is-active`, appState.configPlan === `single`);
+      singleWrap.classList.toggle(`is-hidden`, appState.configPlan !== `single`);
+
+      const cats = { '洗髮精': `cat-shampoo`, '沐浴乳': `cat-body`, '護髮精華': `cat-cond` };
+      const catKeys = Object.keys(cats);
+      for (let i = 0; i < catKeys.length; i++) {
+        const cKey = catKeys[i];
+        const btn = document.getElementById(cats[cKey]);
+        if (btn) btn.classList.toggle(`is-active`, appState.configCategory === cKey);
+      }
+
+      const vols = [50, 100, 250];
+      for (let i = 0; i < vols.length; i++) {
+        const v = vols[i];
+        const btn = document.getElementById(`vol-${v}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.configVolume === v);
+      }
+
+      const scentKeys = [`coffee`, `tea`, `rose`, `bamboo`];
+      for (let i = 0; i < scentKeys.length; i++) {
+        const sk = scentKeys[i];
+        const btn = document.getElementById(`scent-btn-${sk}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.configScent === sk);
+      }
+
+      if (byobToggle) byobToggle.checked = appState.byobEnabled;
+      if (engravingInput && engravingInput.value !== appState.engravingText) {
+        engravingInput.value = appState.engravingText;
+      }
+
+      const profile = SCENT_PROFILES[appState.configScent] || SCENT_PROFILES.coffee;
+      if (badgeEl) badgeEl.textContent = profile.name;
+
+      stageEl.innerHTML = buildBottleSvg(profile, appState.engravingText, appState.configPlan, appState.configVolume);
+
+      let basePrice = 0;
+      let bundleDiscount = 0;
+      let planLabel = ``;
+      let carbonSaved = 0;
+
+      if (appState.configPlan === `giftbox`) {
+        basePrice = 1500;
+        bundleDiscount = 500;
+        planLabel = `純淨首購禮盒（250ml洗髮 + 250ml沐浴 + 100ml護髮）`;
+        carbonSaved = 480;
+      } else {
+        basePrice = Math.round((appState.configVolume / 100) * 250);
+        bundleDiscount = 0;
+        planLabel = `${appState.configCategory} ${appState.configVolume}ml`;
+        carbonSaved = Math.round(appState.configVolume * 0.8);
+      }
+
+      const byobDiscount = appState.byobEnabled ? 20 : 0;
+      if (appState.byobEnabled) carbonSaved += 120;
+      const finalPrice = Math.max(0, basePrice - bundleDiscount - byobDiscount);
+
+      const sumPlan = document.getElementById(`summary-plan-text`);
+      const sumBase = document.getElementById(`summary-base-price`);
+      const sumBundle = document.getElementById(`summary-bundle-discount`);
+      const sumByob = document.getElementById(`summary-byob-discount`);
+      const sumCarbon = document.getElementById(`summary-carbon-saved`);
+      const sumFinal = document.getElementById(`summary-final-price`);
+
+      if (sumPlan) sumPlan.textContent = planLabel;
+      if (sumBase) sumBase.textContent = `NT$${basePrice.toLocaleString()}`;
+      if (sumBundle) {
+        sumBundle.textContent = bundleDiscount > 0 ? `- NT$${bundleDiscount}` : `不適用（單瓶計價）`;
+        sumBundle.style.color = bundleDiscount > 0 ? `var(--positive)` : `var(--on-surface-variant)`;
+      }
+      if (sumByob) {
+        sumByob.textContent = byobDiscount > 0 ? `- NT$${byobDiscount}` : `NT$0`;
+        sumByob.style.color = byobDiscount > 0 ? `var(--positive)` : `var(--on-surface-variant)`;
+      }
+      if (sumCarbon) sumCarbon.textContent = `約減少 ${carbonSaved}g 碳足跡（可累入 LINE 會員）`;
+      if (sumFinal) sumFinal.textContent = `NT$${finalPrice.toLocaleString()}`;
+
+      // Sync to booking card preview
+      const syncScent = document.getElementById(`sync-scent`);
+      const syncPlan = document.getElementById(`sync-plan`);
+      const syncEng = document.getElementById(`sync-engraving`);
+      const syncPrice = document.getElementById(`sync-price`);
+
+      if (syncScent) syncScent.textContent = profile.name;
+      if (syncPlan) syncPlan.textContent = planLabel + (appState.byobEnabled ? `（含自帶容器折抵）` : ``);
+      if (syncEng) syncEng.textContent = appState.engravingText.trim() || `留白不刻字`;
+      if (syncPrice) syncPrice.textContent = `NT$${finalPrice.toLocaleString()}`;
+    }
+
+    function populateBookingDates() {
+      const dateSelect = document.getElementById(`book-date`);
+      if (!dateSelect) return;
+      dateSelect.innerHTML = ``;
+
+      const start = new Date(2026, 11, 28); // 2026-12-28
+      const weekdays = [`日`, `一`, `二`, `三`, `四`, `五`, `六`];
+      for (let i = 0; i < 21; i++) {
+        const d = new Date(start.getTime());
+        d.setDate(start.getDate() + i);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, `0`);
+        const dd = String(d.getDate()).padStart(2, `0`);
+        const wk = weekdays[d.getDay()];
+        const opt = document.createElement(`option`);
+        opt.value = `${yyyy}/${mm}/${dd} (${wk})`;
+        opt.textContent = `Day ${String(i + 1).padStart(2, `0`)} · ${yyyy}/${mm}/${dd} (週${wk})`;
+        dateSelect.appendChild(opt);
+      }
+    }
+
+    function clearBookingError() {
+      const errEl = document.getElementById(`booking-error`);
+      if (errEl) errEl.textContent = ``;
+    }
+
+    function submitBooking() {
+      const nameInput = document.getElementById(`book-name`);
+      const contactInput = document.getElementById(`book-contact`);
+      const dateSelect = document.getElementById(`book-date`);
+      const slotSelect = document.getElementById(`book-slot`);
+      const errEl = document.getElementById(`booking-error`);
+
+      if (!nameInput || !contactInput || !dateSelect || !slotSelect || !errEl) return;
+
+      const guestName = nameInput.value.trim();
+      const guestContact = contactInput.value.trim();
+
+      if (guestName.length < 1) {
+        errEl.textContent = `請輸入預約人姓名或暱稱，方便現場香味顧問接待。`;
+        nameInput.focus();
+        return;
+      }
+      if (guestContact.length < 5) {
+        errEl.textContent = `請輸入有效的聯絡手機號碼或 Email（至少 5 碼）。`;
+        contactInput.focus();
+        return;
+      }
+
+      errEl.textContent = ``;
+      const profile = SCENT_PROFILES[appState.configScent] || SCENT_PROFILES.coffee;
+      const basePrice = appState.configPlan === `giftbox` ? 1000 : Math.round((appState.configVolume / 100) * 250);
+      const finalPrice = Math.max(0, basePrice - (appState.byobEnabled ? 20 : 0));
+      const planSummary = appState.configPlan === `giftbox`
+        ? `純淨首購禮盒 600ml`
+        : `${appState.configCategory} ${appState.configVolume}ml`;
+
+      const randomNum = String(1000 + Math.floor(Math.random() * 8999));
+
+      appState.booking = {
+        code: `OR-26-${randomNum}`,
+        name: guestName,
+        contact: guestContact,
+        datetime: `${dateSelect.value} ${slotSelect.value}`,
+        plan: `${profile.name} · ${planSummary}` + (appState.byobEnabled ? ` (自帶瓶 -$20)` : ``),
+        engraving: appState.engravingText.trim() || `留白不刻字`,
+        price: `NT$${finalPrice.toLocaleString()}`
+      };
+
+      renderBookingView();
+      persistState();
+    }
+
+    function renderBookingView() {
+      const formWrap = document.getElementById(`booking-form-wrap`);
+      const passWrap = document.getElementById(`booking-pass-wrap`);
+      const cancelBtn = document.getElementById(`cancel-booking-btn`);
+      if (!formWrap || !passWrap) return;
+
+      if (cancelBtn) {
+        cancelBtn.dataset.armed = `false`;
+        cancelBtn.textContent = `取消預約`;
+      }
+
+      if (!appState.booking) {
+        formWrap.classList.remove(`is-hidden`);
+        passWrap.classList.add(`is-hidden`);
+        return;
+      }
+
+      formWrap.classList.add(`is-hidden`);
+      passWrap.classList.remove(`is-hidden`);
+
+      const fields = {
+        'pass-code': appState.booking.code,
+        'pass-name': appState.booking.name,
+        'pass-contact': appState.booking.contact,
+        'pass-datetime': appState.booking.datetime,
+        'pass-plan': appState.booking.plan,
+        'pass-engraving': appState.booking.engraving,
+        'pass-price': appState.booking.price
+      };
+      const ids = Object.keys(fields);
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.textContent = fields[ids[i]];
+      }
+    }
+
+    function editBooking() {
+      if (appState.booking) {
+        const nameInput = document.getElementById(`book-name`);
+        const contactInput = document.getElementById(`book-contact`);
+        if (nameInput) nameInput.value = appState.booking.name;
+        if (contactInput) contactInput.value = appState.booking.contact;
+      }
+      const formWrap = document.getElementById(`booking-form-wrap`);
+      const passWrap = document.getElementById(`booking-pass-wrap`);
+      if (formWrap) formWrap.classList.remove(`is-hidden`);
+      if (passWrap) passWrap.classList.add(`is-hidden`);
+    }
+
+    function cancelBooking(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認取消`;
+        return;
+      }
+      appState.booking = null;
+      renderBookingView();
+      persistState();
+    }
+
+    async function initApp() {
+      populateBookingDates();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.answers) && saved.answers.length === 5) {
+              appState.answers = saved.answers;
+            }
+            if (typeof saved.currentQuestion === `number`) {
+              appState.currentQuestion = Math.min(Math.max(0, saved.currentQuestion), 4);
+            }
+            if (typeof saved.quizCompleted === `boolean`) appState.quizCompleted = saved.quizCompleted;
+            if (saved.matchedScent && SCENT_PROFILES[saved.matchedScent]) appState.matchedScent = saved.matchedScent;
+            if (saved.viewingArchetype && SCENT_PROFILES[saved.viewingArchetype]) appState.viewingArchetype = saved.viewingArchetype;
+            if (saved.configPlan === `giftbox` || saved.configPlan === `single`) appState.configPlan = saved.configPlan;
+            if (typeof saved.configCategory === `string`) appState.configCategory = saved.configCategory;
+            if (saved.configVolume === 50 || saved.configVolume === 100 || saved.configVolume === 250) appState.configVolume = saved.configVolume;
+            if (saved.configScent && SCENT_PROFILES[saved.configScent]) appState.configScent = saved.configScent;
+            if (typeof saved.engravingText === `string`) appState.engravingText = saved.engravingText.slice(0, 12);
+            if (typeof saved.byobEnabled === `boolean`) appState.byobEnabled = saved.byobEnabled;
+            if (saved.booking && typeof saved.booking === `object`) appState.booking = saved.booking;
+          }
+        } catch (err) {
+          // Proceed with default state if state load fails
+        }
+      }
+
+      renderQuestion();
+      if (appState.quizCompleted) {
+        renderResult();
+      }
+      renderConfigurator();
+      renderBookingView();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
